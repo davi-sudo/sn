@@ -77,6 +77,20 @@ dropdowns.forEach((item) => {
 
   trigger.addEventListener("click", (event) => {
     event.preventDefault();
+
+    if (mobileQuery.matches) {
+      const firstLink = item.querySelector(".dropdown a");
+      const href = firstLink ? firstLink.getAttribute("href") : null;
+      const section = href ? document.querySelector(href) : null;
+
+      if (section) {
+        close();
+        closeMobileMenu();
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      return;
+    }
+
     if (item.classList.contains("open")) {
       close();
     } else {
