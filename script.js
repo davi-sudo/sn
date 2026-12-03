@@ -6,6 +6,28 @@ const dropdowns = Array.from(document.querySelectorAll(".has-dropdown"));
 const hoverQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
 const mobileQuery = window.matchMedia("(max-width: 1020px)");
 
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+function resetToHero() {
+  const root = document.documentElement;
+  const previous = root.style.scrollBehavior;
+  root.style.scrollBehavior = "auto";
+  window.scrollTo(0, 0);
+  root.style.scrollBehavior = previous;
+
+  if (window.location.hash) {
+    try {
+      history.replaceState(null, "", window.location.href.split("#")[0]);
+    } catch (error) {}
+  }
+}
+
+resetToHero();
+window.addEventListener("load", resetToHero);
+window.addEventListener("pageshow", resetToHero);
+
 function closeAllDropdowns(except) {
   dropdowns.forEach((item) => {
     if (item === except) return;
